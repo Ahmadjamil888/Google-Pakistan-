@@ -11,6 +11,7 @@
         <file>cursors/scroll-vertical.png</file>
         <file>files/error.html</file>
         <file>files/listing.html</file>
+        <file>files/pakistan-start.html</file>
         <file>icons/otter-browser-16.png</file>
         <file>icons/otter-browser-32.png</file>
         <file>icons/otter-browser-48.png</file>
@@ -22,6 +23,15 @@
         <file>icons/otter-browser.ico</file>
         <file>icons/otter-browser.png</file>
         <file>icons/otter-browser.svg</file>
+        <file>icons/pakistan-browser-16.png</file>
+        <file>icons/pakistan-browser-32.png</file>
+        <file>icons/pakistan-browser-48.png</file>
+        <file>icons/pakistan-browser-64.png</file>
+        <file>icons/pakistan-browser-128.png</file>
+        <file>icons/pakistan-browser-256.png</file>
+        <file>icons/pakistan-browser.ico</file>
+        <file>icons/pakistan-browser.png</file>
+        <file>icons/pakistan-browser.svg</file>
         <file>icons/theme/addon-user-script.png</file>
         <file>icons/theme/application-exit.png</file>
         <file>icons/theme/application-rss+xml.png</file>
@@ -162,6 +172,9 @@
         <file>searchEngines/wikipedia.xml</file>
         <file>searchEngines/yahoo.xml</file>
         <file>searchEngines/youtube.xml</file>
+        <file>searchEngines/pakistan-search.xml</file>
+        <file>searchEngines/urdu-search.xml</file>
+        <file>translations/pakistan-browser_ur.ts</file>
         <file>style/start-page.svgz</file>
     </qresource>
 </RCC>

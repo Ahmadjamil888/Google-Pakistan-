@@ -1,0 +1,38 @@
+[Desktop Entry]
+Name=Pakistan Browser
+Name[ur]=پاکستان براؤزر
+Name[en]=Pakistan Browser
+GenericName=Web Browser for Pakistan
+GenericName[ur]=پاکستان کے لیے ویب براؤزر
+GenericName[en]=Web Browser for Pakistan
+Comment=Browse the Web with Pakistani theme
+Comment[ur]=پاکستانی تھیم کے ساتھ ویب براؤز کریں
+Comment[en]=Browse the Web with Pakistani theme
+Icon=pakistan-browser
+Type=Application
+Categories=Network;WebBrowser;
+Exec=pakistan-browser %u
+Terminal=false
+StartupNotify=false
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rdf+xml;application/atom+xml;application/rss+xml;image/gif;image/jpeg;image/png;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/feed;
+Actions=NewTab;NewPrivateTab;NewWindow;NewPrivateWindow;
+
+[Desktop Action NewTab]
+Name=New Tab
+Name[ur]=نیا ٹیب
+Exec=pakistan-browser --new-tab %u
+
+[Desktop Action NewPrivateTab]
+Name=New Private Tab
+Name[ur]=نیا پرائیویٹ ٹیب
+Exec=pakistan-browser --new-private-tab %u
+
+[Desktop Action NewWindow]
+Name=New Window
+Name[ur]=نئی ونڈو
+Exec=pakistan-browser --new-window %u
+
+[Desktop Action NewPrivateWindow]
+Name=New Private Window
+Name[ur]=نئی پرائیویٹ ونڈو
+Exec=pakistan-browser --new-private-window %u

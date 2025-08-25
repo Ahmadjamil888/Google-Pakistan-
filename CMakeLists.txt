@@ -1,16 +1,16 @@
 cmake_minimum_required(VERSION 3.7.0)
 
-project(otter-browser)
+project(pakistan-browser)
 
 set(MAJOR_VERSION "1")
 set(MINOR_VERSION "0")
-set(PATCH_VERSION "81")
+set(PATCH_VERSION "1")
 set(WEEKLY_VERSION "" CACHE STRING "")
 
 add_definitions(-DOTTER_VERSION_MAIN="${MAJOR_VERSION}.${MINOR_VERSION}.${PATCH_VERSION}")
 
 if ("${WEEKLY_VERSION}" STREQUAL "")
-	add_definitions(-DOTTER_VERSION_CONTEXT="-dev" -DOTTER_VERSION_WEEKLY=" ")
+	add_definitions(-DOTTER_VERSION_CONTEXT="-pk" -DOTTER_VERSION_WEEKLY=" ")
 else ()
 	add_definitions(-DOTTER_VERSION_CONTEXT=" weekly ${WEEKLY_VERSION}" -DOTTER_VERSION_WEEKLY="${WEEKLY_VERSION}")
 endif ()
@@ -21,13 +21,13 @@ if (EXISTS "${CMAKE_ROOT}/Modules/CPack.cmake")
 	set(CPACK_SET_DESTDIR "on")
 	set(CPACK_PACKAGING_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 	set(CPACK_GENERATOR "DEB;RPM")
-	set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Web browser controlled by the user, not vice-versa")
-	set(CPACK_PACKAGE_VENDOR "Vendor")
-	set(CPACK_PACKAGE_CONTACT "Michal Dutkiewicz <michal@emdek.pl>")
+	set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Pakistan Browser - Web browser for Pakistan with Pakistani theme")
+	set(CPACK_PACKAGE_VENDOR "Pakistan Browser Team")
+	set(CPACK_PACKAGE_CONTACT "pakistan-browser@example.com")
 	set(CPACK_PACKAGE_VERSION_MAJOR "${MAJOR_VERSION}")
 	set(CPACK_PACKAGE_VERSION_MINOR "${MINOR_VERSION}")
 	set(CPACK_PACKAGE_VERSION_PATCH "${PATCH_VERSION}")
-	set(CPACK_PACKAGE_NAME "otter-browser")
+	set(CPACK_PACKAGE_NAME "pakistan-browser")
 	set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}_${MAJOR_VERSION}.${MINOR_VERSION}.${CPACK_PACKAGE_VERSION_PATCH}")
 	set(CPACK_SOURCE_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}_${MAJOR_VERSION}.${MINOR_VERSION}.${CPACK_PACKAGE_VERSION_PATCH}")
 	set(CPACK_DEBIAN_PACKAGE_DEPENDS "libhunspell-1.5-0 (>= 1.5.1), libqt5multimedia5 (>=5.15.0), libqt5qml5 (>=5.15.0), libqt5svg5 (>=5.15.0), libqt5webkit5 (>=5.212.0~alpha2)")
@@ -198,6 +198,7 @@ set(OTTER_SOURCES
 	src/ui/StartupDialog.cpp
 	src/ui/StatusBarWidget.cpp
 	src/ui/Style.cpp
+	src/ui/PakistanStyle.cpp
 	src/ui/SyntaxHighlighter.cpp
 	src/ui/TabBarWidget.cpp
 	src/ui/TabSwitcherWidget.cpp
@@ -473,13 +474,13 @@ elseif (APPLE)
 	find_package(Qt5 5.15.0 QUIET COMPONENTS MacExtras)
 
 	set(CMAKE_OSX_DEPLOYMENT_TARGET 10.13)
-	set(MACOSX_BUNDLE_BUNDLE_NAME "Otter Browser")
+	set(MACOSX_BUNDLE_BUNDLE_NAME "Pakistan Browser")
 	set(MACOSX_BUNDLE_BUNDLE_VERSION ${MAJOR_VERSION}.${MINOR_VERSION}.${PATCH_VERSION})
 	set(MACOSX_BUNDLE_LONG_VERSION_STRING ${MAJOR_VERSION}.${MINOR_VERSION}.${PATCH_VERSION})
 	set(MACOSX_BUNDLE_SHORT_VERSION_STRING ${MAJOR_VERSION}.${MINOR_VERSION})
-	set(MACOSX_BUNDLE_ICON_FILE otter-browser.icns)
-	set(MACOSX_BUNDLE_GUI_IDENTIFIER "org.otter-browser.otter-browser")
-	set(MACOSX_BUNDLE_COPYRIGHT "Copyright (C) 2013-2025 Otter Browser Team. All rights reserved.")
+	set(MACOSX_BUNDLE_ICON_FILE pakistan-browser.icns)
+	set(MACOSX_BUNDLE_GUI_IDENTIFIER "org.pakistan-browser.pakistan-browser")
+	set(MACOSX_BUNDLE_COPYRIGHT "Copyright (C) 2025 Pakistan Browser Team. All rights reserved.")
 	set(OTTER_SOURCES
 		${OTTER_SOURCES}
 		src/modules/platforms/mac/MacPlatformIntegration.mm
@@ -555,61 +556,61 @@ endif ()
 
 add_definitions(-DOTTER_BUILD_DATETIME="${BUILD_DATETIME}" -DOTTER_GIT_BRANCH="${GIT_BRANCH}" -DOTTER_GIT_DATETIME="${GIT_DATETIME}" -DOTTER_GIT_REVISION="${GIT_REVISION}")
 
-add_executable(otter-browser WIN32 MACOSX_BUNDLE
+add_executable(pakistan-browser WIN32 MACOSX_BUNDLE
 	${OTTER_UI}
 	${OTTER_RESOURCES}
 	${OTTER_SOURCES}
 )
 
 foreach (_library ${OTTER_LINK_LIBRARIES})
-	target_link_libraries(otter-browser ${_library})
+	target_link_libraries(pakistan-browser ${_library})
 endforeach ()
 
 if (TARGET Hunspell::Hunspell AND ENABLE_SPELLCHECK)
-	target_link_libraries(otter-browser Hunspell::Hunspell)
+	target_link_libraries(pakistan-browser Hunspell::Hunspell)
 endif ()
 
 if (WIN32)
-	target_link_libraries(otter-browser Qt5::WinExtras ole32 shell32 advapi32 user32)
+	target_link_libraries(pakistan-browser Qt5::WinExtras ole32 shell32 advapi32 user32)
 elseif (APPLE)
 	find_library(FRAMEWORK_Cocoa Cocoa)
 	find_library(FRAMEWORK_Foundation Foundation)
 
-	set_target_properties(otter-browser PROPERTIES OUTPUT_NAME "Otter Browser")
+	set_target_properties(pakistan-browser PROPERTIES OUTPUT_NAME "Pakistan Browser")
 
-	target_link_libraries(otter-browser Qt5::MacExtras ${FRAMEWORK_Cocoa} ${FRAMEWORK_Foundation})
+	target_link_libraries(pakistan-browser Qt5::MacExtras ${FRAMEWORK_Cocoa} ${FRAMEWORK_Foundation})
 elseif (UNIX)
 	if (TARGET Qt5::DBus AND ENABLE_DBUS)
-		target_link_libraries(otter-browser Qt5::DBus)
+		target_link_libraries(pakistan-browser Qt5::DBus)
 	endif ()
 
 	if (ENABLE_CRASH_REPORTS)
-		target_link_libraries(otter-browser -lpthread)
+		target_link_libraries(pakistan-browser -lpthread)
 	endif ()
 endif ()
 
-target_link_libraries(otter-browser Qt5::Core Qt5::Gui Qt5::Multimedia Qt5::Network Qt5::PrintSupport Qt5::Qml Qt5::Svg Qt5::Widgets)
+target_link_libraries(pakistan-browser Qt5::Core Qt5::Gui Qt5::Multimedia Qt5::Network Qt5::PrintSupport Qt5::Qml Qt5::Svg Qt5::Widgets)
 
 set(XDG_APPS_INSTALL_DIR ${CMAKE_INSTALL_PREFIX}/share/applications CACHE FILEPATH "Install path for .desktop files")
 
 file(GLOB OTTER_TRANSLATIONS resources/translations/*.qm)
 
 foreach (_translation ${OTTER_TRANSLATIONS})
-	install(FILES ${_translation} DESTINATION ${CMAKE_INSTALL_PREFIX}/share/otter-browser/locale/)
+	install(FILES ${_translation} DESTINATION ${CMAKE_INSTALL_PREFIX}/share/pakistan-browser/locale/)
 
 	if (APPLE)
-		file(COPY ${_translation} DESTINATION "Otter Browser.app/Contents/Resources/locale/")
+		file(COPY ${_translation} DESTINATION "Pakistan Browser.app/Contents/Resources/locale/")
 	endif ()
 endforeach ()
 
-install(FILES resources/icons/otter-browser-16.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/16x16/apps/ RENAME otter-browser.png)
-install(FILES resources/icons/otter-browser-32.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/32x32/apps/ RENAME otter-browser.png)
-install(FILES resources/icons/otter-browser-48.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/48x48/apps/ RENAME otter-browser.png)
-install(FILES resources/icons/otter-browser-64.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/64x64/apps/ RENAME otter-browser.png)
-install(FILES resources/icons/otter-browser-128.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/128x128/apps/ RENAME otter-browser.png)
-install(FILES resources/icons/otter-browser-256.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/256x256/apps/ RENAME otter-browser.png)
-install(FILES resources/icons/otter-browser.svg DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/scalable/apps/)
-install(FILES otter-browser.desktop DESTINATION ${XDG_APPS_INSTALL_DIR})
-install(FILES packaging/otter-browser.appdata.xml DESTINATION ${CMAKE_INSTALL_PREFIX}/share/metainfo)
-install(FILES man/otter-browser.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1/)
-install(TARGETS otter-browser DESTINATION bin/)
+install(FILES resources/icons/pakistan-browser-16.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/16x16/apps/ RENAME pakistan-browser.png)
+install(FILES resources/icons/pakistan-browser-32.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/32x32/apps/ RENAME pakistan-browser.png)
+install(FILES resources/icons/pakistan-browser-48.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/48x48/apps/ RENAME pakistan-browser.png)
+install(FILES resources/icons/pakistan-browser-64.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/64x64/apps/ RENAME pakistan-browser.png)
+install(FILES resources/icons/pakistan-browser-128.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/128x128/apps/ RENAME pakistan-browser.png)
+install(FILES resources/icons/pakistan-browser-256.png DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/256x256/apps/ RENAME pakistan-browser.png)
+install(FILES resources/icons/pakistan-browser.svg DESTINATION ${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/scalable/apps/)
+install(FILES pakistan-browser.desktop DESTINATION ${XDG_APPS_INSTALL_DIR})
+install(FILES packaging/pakistan-browser.appdata.xml DESTINATION ${CMAKE_INSTALL_PREFIX}/share/metainfo)
+install(FILES man/pakistan-browser.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1/)
+install(TARGETS pakistan-browser DESTINATION bin/)

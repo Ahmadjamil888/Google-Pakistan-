@@ -1,0 +1,259 @@
+<!DOCTYPE HTML>
+<html dir="{dir}">
+<head>
+<meta charset="utf-8">
+<title>Pakistan Browser - Welcome</title>
+<style type="text/css">
+*
+{
+	margin:0;
+	padding:0;
+}
+html
+{
+	padding:30px;
+	color:#003300;
+	background:#E8F5E8 linear-gradient(to bottom, #C8E6C8 0%, #E8F5E8 100%) top repeat-x;
+	cursor:default;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body
+{
+	max-width:800px;
+	margin:auto;
+	padding:30px;
+	border:2px solid #006633;
+	border-radius:15px;
+	background:#FFF linear-gradient(to bottom, #F8FFF8 0%, #FCFFFC 53%, #FFF 100%) top repeat-x;
+	box-shadow:0 0 20px 10px rgba(0, 102, 51, 0.2);
+}
+.header
+{
+	text-align:center;
+	margin-bottom:30px;
+	padding:20px;
+	background:linear-gradient(135deg, #006633 0%, #009944 100%);
+	color:white;
+	border-radius:10px;
+	box-shadow:0 4px 8px rgba(0, 102, 51, 0.3);
+}
+.header h1
+{
+	font-size:2.5em;
+	margin-bottom:10px;
+	text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+}
+.header .urdu
+{
+	font-size:1.2em;
+	opacity:0.9;
+	margin-top:5px;
+}
+.welcome-section
+{
+	text-align:center;
+	margin:30px 0;
+	padding:20px;
+	background:#F0FFF0;
+	border-radius:8px;
+	border-left:5px solid #006633;
+}
+.search-section
+{
+	margin:30px 0;
+	padding:25px;
+	background:linear-gradient(to right, #F8FFF8, #F0FFF0);
+	border-radius:10px;
+	border:1px solid #CCE5CC;
+}
+.search-box
+{
+	display:flex;
+	justify-content:center;
+	margin:20px 0;
+}
+.search-box input
+{
+	padding:12px 20px;
+	font-size:16px;
+	border:2px solid #006633;
+	border-radius:25px 0 0 25px;
+	width:400px;
+	outline:none;
+	background:#FFF;
+}
+.search-box button
+{
+	padding:12px 25px;
+	background:#006633;
+	color:white;
+	border:2px solid #006633;
+	border-left:none;
+	border-radius:0 25px 25px 0;
+	cursor:pointer;
+	font-size:16px;
+	font-weight:bold;
+}
+.search-box button:hover
+{
+	background:#009944;
+	border-color:#009944;
+}
+.quick-links
+{
+	display:grid;
+	grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+	gap:20px;
+	margin:30px 0;
+}
+.quick-link
+{
+	padding:20px;
+	background:white;
+	border:2px solid #CCE5CC;
+	border-radius:10px;
+	text-align:center;
+	text-decoration:none;
+	color:#003300;
+	transition:all 0.3s ease;
+	box-shadow:0 2px 5px rgba(0, 102, 51, 0.1);
+}
+.quick-link:hover
+{
+	background:#F0FFF0;
+	border-color:#006633;
+	transform:translateY(-2px);
+	box-shadow:0 4px 10px rgba(0, 102, 51, 0.2);
+}
+.quick-link h3
+{
+	color:#006633;
+	margin-bottom:10px;
+	font-size:1.2em;
+}
+.footer
+{
+	text-align:center;
+	margin-top:40px;
+	padding:20px;
+	color:#666;
+	border-top:1px solid #CCE5CC;
+}
+.pakistan-flag
+{
+	display:inline-block;
+	width:30px;
+	height:20px;
+	background:linear-gradient(to right, #006633 75%, white 75%);
+	border-radius:3px;
+	margin:0 10px;
+	vertical-align:middle;
+	position:relative;
+}
+.pakistan-flag::after
+{
+	content:'☪';
+	position:absolute;
+	right:2px;
+	top:50%;
+	transform:translateY(-50%);
+	color:#006633;
+	font-size:12px;
+}
+@media (max-width:600px)
+{
+	html { padding:10px; }
+	body { padding:15px; }
+	.header h1 { font-size:2em; }
+	.search-box { flex-direction:column; align-items:center; }
+	.search-box input { width:100%; border-radius:25px; margin-bottom:10px; }
+	.search-box button { border-radius:25px; border:2px solid #006633; }
+	.quick-links { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+	<h1>🇵🇰 Pakistan Browser</h1>
+	<div class="urdu">پاکستان براؤزر میں خوش آمدید</div>
+</div>
+
+<div class="welcome-section">
+	<h2>Welcome to Pakistan Browser</h2>
+	<p>Your gateway to the internet with Pakistani pride and green theme</p>
+</div>
+
+<div class="search-section">
+	<h3 style="text-align:center; color:#006633; margin-bottom:15px;">Search the Web</h3>
+	<div class="search-box">
+		<input type="text" placeholder="Search Pakistan and the world..." id="searchInput">
+		<button onclick="performSearch()">Search</button>
+	</div>
+	<div style="text-align:center; margin-top:15px;">
+		<button onclick="searchPakistan()" style="margin:5px; padding:8px 15px; background:#009944; color:white; border:none; border-radius:15px; cursor:pointer;">Search Pakistan</button>
+		<button onclick="searchUrdu()" style="margin:5px; padding:8px 15px; background:#006633; color:white; border:none; border-radius:15px; cursor:pointer;">اردو میں تلاش کریں</button>
+	</div>
+</div>
+
+<div class="quick-links">
+	<a href="https://www.google.com.pk" class="quick-link">
+		<h3>Google Pakistan</h3>
+		<p>Search Google Pakistan</p>
+	</a>
+	<a href="https://www.dawn.com" class="quick-link">
+		<h3>Dawn News</h3>
+		<p>Latest Pakistani News</p>
+	</a>
+	<a href="https://www.geo.tv" class="quick-link">
+		<h3>Geo TV</h3>
+		<p>Pakistani Television</p>
+	</a>
+	<a href="https://www.bbc.com/urdu" class="quick-link">
+		<h3>BBC Urdu</h3>
+		<p>اردو خبریں</p>
+	</a>
+	<a href="https://www.facebook.com" class="quick-link">
+		<h3>Facebook</h3>
+		<p>Social Network</p>
+	</a>
+	<a href="https://www.youtube.com" class="quick-link">
+		<h3>YouTube</h3>
+		<p>Videos & Entertainment</p>
+	</a>
+</div>
+
+<div class="footer">
+	<p>Made with <span class="pakistan-flag"></span> for Pakistan</p>
+	<p style="margin-top:10px; font-size:0.9em;">Pakistan Browser - Browse with Pakistani Pride</p>
+</div>
+
+<script>
+function performSearch() {
+	const query = document.getElementById('searchInput').value;
+	if (query.trim()) {
+		window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+	}
+}
+
+function searchPakistan() {
+	const query = document.getElementById('searchInput').value;
+	if (query.trim()) {
+		window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(query + ' site:pk');
+	}
+}
+
+function searchUrdu() {
+	const query = document.getElementById('searchInput').value;
+	if (query.trim()) {
+		window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(query) + '&lr=lang_ur';
+	}
+}
+
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+	if (e.key === 'Enter') {
+		performSearch();
+	}
+});
+</script>
+</body>
+</html>

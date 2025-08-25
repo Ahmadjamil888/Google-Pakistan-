@@ -58,6 +58,7 @@
 #include "../ui/SaveSessionDialog.h"
 #include "../ui/SessionsManagerDialog.h"
 #include "../ui/Style.h"
+#include "../ui/PakistanStyle.h"
 #include "../ui/TrayIcon.h"
 #include "../ui/UpdateCheckerDialog.h"
 #include "../ui/Window.h"
@@ -106,10 +107,10 @@ bool Application::m_isUpdating(false);
 Application::Application(int &argc, char **argv) : QApplication(argc, argv),
 	m_updateCheckTimer(nullptr)
 {
-	setApplicationName(QLatin1String("Otter"));
-	setApplicationDisplayName(QLatin1String("Otter Browser"));
+	setApplicationName(QLatin1String("Pakistan Browser"));
+	setApplicationDisplayName(QLatin1String("Pakistan Browser"));
 	setApplicationVersion(OTTER_VERSION_MAIN);
-	setWindowIcon(QIcon::fromTheme(QLatin1String("otter-browser"), QIcon(QLatin1String(":/icons/otter-browser.png"))));
+	setWindowIcon(QIcon::fromTheme(QLatin1String("pakistan-browser"), QIcon(QLatin1String(":/icons/pakistan-browser.png"))));
 
 	m_instance = this;
 
@@ -123,7 +124,7 @@ Application::Application(int &argc, char **argv) : QApplication(argc, argv),
 #ifdef Q_OS_DARWIN
 	m_localePath = QFileInfo(applicationDirPath() + QLatin1String("/../Resources/locale/")).absoluteFilePath();
 #else
-	m_localePath = QFileInfo(applicationDirPath() + QLatin1String("/../share/otter-browser/locale/")).absoluteFilePath();
+	m_localePath = QFileInfo(applicationDirPath() + QLatin1String("/../share/pakistan-browser/locale/")).absoluteFilePath();
 #endif
 
 	const QString localLocalePath(applicationDirPath() + QLatin1String("/locale/"));
@@ -488,7 +489,9 @@ Application::Application(int &argc, char **argv) : QApplication(argc, argv),
 		scheduleUpdateCheck(updateCheckInterval);
 	}
 
-	Style *style(ThemesManager::createStyle(SettingsManager::getOption(SettingsManager::Interface_WidgetStyleOption).toString()));
+	// Use Pakistani style by default
+	PakistanStyle *pakistanStyle = new PakistanStyle(SettingsManager::getOption(SettingsManager::Interface_WidgetStyleOption).toString());
+	Style *style(pakistanStyle);
 	QString styleSheet(style->getStyleSheet());
 	const QString styleSheetPath(SettingsManager::getOption(SettingsManager::Interface_StyleSheetOption).toString());
 
